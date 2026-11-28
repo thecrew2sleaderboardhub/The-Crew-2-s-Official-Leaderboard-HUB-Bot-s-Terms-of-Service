@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard HUB Bot Privacy</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal policy text inside a night-race motorsport world
+   IDEA an event briefing board at a night street race across the USA
+   PICTURE diagonal speed lines in the discipline colours across a charcoal ground, matching the HUB website
+   COLOUR charcoal #1f2125, white ink; Street yellow, Offroad orange, Freestyle pink, Pro Racing cyan
+   TYPE Saira Condensed 800 italic display + Inter text
+   LAYOUT speed lines fill the page edges; content sits on a solid charcoal column, glance board in four-colour cards, then one reading column */
+:root{color-scheme:dark;--bg:#1f2125;--bg2:#2a2d33;--ink:#f2f3f6;--mute:#b0b3bc;--rule:#3a3e46;--st:#ffdb19;--or:#ff6d01;--fs:#fc1158;--pr:#00edff;--lx:#09c83d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--pr);text-underline-offset:2px}
+a:hover{color:#fff}
+.bgl{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bgl svg{width:100%;height:100%;display:block}
+.page{position:relative;z-index:1}
+.top{background:linear-gradient(180deg,rgba(31,33,37,.15) 0%,rgba(31,33,37,0) 45%,rgba(31,33,37,.85) 88%,#1f2125 100%),linear-gradient(90deg,rgba(31,33,37,.88) 0%,rgba(31,33,37,.55) 55%,rgba(31,33,37,.3) 100%),url(bg.jpg) center 35%/cover no-repeat;padding-bottom:28px}
+.intro{background:var(--bg);border-left:6px solid var(--st);padding:14px 18px;max-width:680px}
+.solid{background:var(--bg);padding:6px clamp(16px,3vw,36px) 26px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.stripe{display:flex;height:6px}
+.stripe i{flex:1}
+.disp{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;text-transform:none}
+header.band{padding-bottom:22px}
+.kicker{text-shadow:0 2px 6px #000;padding:4px 0;display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;font-style:italic;font-size:20px;color:var(--st)}
+.kicker b{display:inline-block;width:34px;height:10px;background:var(--st);transform:skewX(-20deg)}
+h1{flex:1;font-size:clamp(40px,7vw,68px);line-height:1;text-shadow:0 3px 0 #000,0 0 18px #1f2125;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:clamp(14px,2.5vw,24px);margin:0 0 16px}
+.brand img{flex:none;width:clamp(72px,11vw,124px);height:auto;aspect-ratio:1;border:3px solid var(--st);box-shadow:0 6px 18px rgba(0,0,0,.55);transform:skewX(-6deg)}
+.brand h1{margin:0}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:60ch;margin:0 0 10px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px}
+.card{background:var(--bg2);border:1px solid var(--rule);border-top:6px solid var(--c);padding:18px 20px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.card h2{font-size:28px;line-height:1;margin:0 0 4px;color:var(--c)}
+.card p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:6px;background:var(--c);transform:skewX(-20deg)}
+.card.no{background:var(--fs);border-color:var(--fs);color:#fff}
+.card.no h2{color:#fff}
+.card.no p{color:#ffe0ea}
+.card.no li{border-color:rgba(255,255,255,.35)}
+.card.no li::before{background:#fff}
+nav{background:var(--bg);border-block:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1120px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover,nav a:focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--st);color:#fff}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+main .wrap{max-width:740px}
+section{padding-block:4px 18px}
+section h2{font-size:34px;line-height:1.05;margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";flex:none;width:26px;height:22px;background:var(--c,var(--st));transform:skewX(-20deg)}
+section p,section li{max-width:68ch}
+section ul{padding-left:20px}
+section li{margin-bottom:8px}
+section li::marker{color:var(--c,var(--st))}
+strong{color:#fff}
+code{font-size:.92em;background:var(--bg2);border:1px solid var(--rule);padding:1px 5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;background:var(--bg2)}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--bg);background:var(--c,var(--st));font-weight:600}
+footer{background:var(--bg);border-top:1px solid var(--rule);color:var(--mute);font-size:14px;margin-top:24px}
+@media(max-width:760px){.glance{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){section h2{font-size:28px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+<div class="bgl" aria-hidden="true"><svg id="bgl"></svg></div>
+<div class="page">
+<div class="stripe" aria-hidden="true"><i style="background:var(--st)"></i><i style="background:var(--or)"></i><i style="background:var(--fs)"></i><i style="background:var(--pr)"></i></div>
+<div class="top">
+<header class="band">
+  <div class="wrap">
+    <p class="kicker"><b></b>The Crew 2's Official Leaderboard HUB Bot</p>
+    <div class="brand"><img src="logo.jpg" alt="Leaderboard HUB logo" width="124" height="124"><h1 class="disp">Leaderboard HUB Bot Privacy Policy</h1></div>
+    <div class="intro">
+      <p class="lead">The Leaderboard HUB Bot does not collect or keep personal information about Discord users. It reads what you send it, answers, and forgets it.</p>
+      <p class="meta">Effective November 28, 2026 · Operated by EMCDUD</p>
+    </div>
+  </div>
+</header>
+
+<div style="padding-inline:max(5vw,16px)"><div class="wrap">
+  <div class="glance" aria-label="Privacy at a glance">
+    <div class="card" style="--c:var(--pr)">
+      <h2 class="disp">Read to answer you</h2>
+      <p>Used only while replying, then discarded</p>
+      <ul><li>Messages that @mention the Bot</li><li>Messages you DM the Bot</li><li>Slash command text and button picks</li><li>Your user ID and server ID</li></ul>
+    </div>
+    <div class="card" style="--c:var(--st)">
+      <h2 class="disp">Kept</h2>
+      <p>Record data only, on the operator's computer</p>
+      <ul><li>Leaderboard records from the HUB sheets</li><li>A record snapshot to spot WR changes</li><li>Technical logs for fixing errors</li></ul>
+    </div>
+    <div class="card no" style="--c:var(--fs)">
+      <h2 class="disp">Never collected</h2>
+      <p>No tracking of any kind</p>
+      <ul><li>Your messages or command history</li><li>Email, IP address or payment details</li><li>Cookies, analytics or ads</li></ul>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#accesses">What it accesses</a><a href="#leaderboards">Leaderboard data</a><a href="#use">How it's used</a><a href="#stored">What's stored</a><a href="#sharing">Sharing</a><a href="#choices">Your choices</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main class="band"><div class="wrap solid">
+  <section>
+    <p>The Leaderboard HUB Bot ("the Bot") is a Discord bot that looks up The Crew 2 world records from The Crew 2's Official Leaderboard HUB spreadsheets. It is operated by EMCDUD ("we", "us"). This policy covers the Bot wherever it is used: in servers it has been added to, through user-installed slash commands in other servers, and in direct messages.</p>
+    <p>By using the Bot, you agree to this policy. If you do not agree, please stop using it (see <a href="#choices">Your choices</a>).</p>
+  </section>
+
+  <section id="accesses" style="--c:var(--st)">
+    <h2 class="disp">Information the Bot accesses</h2>
+    <p>The Bot only handles the information it needs to answer you, and only while it is answering.</p>
+    <ul>
+      <li><strong>Messages that mention the Bot.</strong> In a server, Discord delivers messages from channels the Bot can see. The Bot ignores any message that does not @mention it, as well as messages from other bots. When you @mention it, it reads the text after the mention to search for a record.</li>
+      <li><strong>Direct messages.</strong> In a DM with the Bot, it reads every message you send it as a search.</li>
+      <li><strong>Slash commands and buttons.</strong> The Bot receives what you type into commands like <code>/lookup</code>, and which options, buttons or dropdowns you pick.</li>
+      <li><strong>Your Discord user ID.</strong> When a search has several matches, your user ID is placed inside the reply's buttons so only you can use them. That reply lives on Discord; the Bot does not save it.</li>
+      <li><strong>Server ID.</strong> The Bot checks which server a command came from, only to decide whether to show a "Verified by The Crew 2's Official Leaderboard HUB" credit (it is shown everywhere except the main HUB server).</li>
+      <li><strong>Permissions.</strong> For <code>/refreshdata</code>, the Bot checks whether you have the Manage Server permission.</li>
+    </ul>
+    <p>The Bot does <strong>not</strong> collect email addresses, IP addresses, payment details, voice data, member lists, or your message history. It uses no cookies, analytics or tracking.</p>
+  </section>
+
+  <section id="leaderboards" style="--c:var(--or)">
+    <h2 class="disp">Public leaderboard data</h2>
+    <p>The Bot shows information that is already public on The Crew 2's Official Leaderboard HUB Google Sheets. It reads those sheets about every 5 minutes. That information includes:</p>
+    <ul>
+      <li>Players' in-game usernames, as listed as world record holders</li>
+      <li>Record scores and times, platform, vehicle, Summit status, and source or video links</li>
+      <li>From the WR Holders sheet: what a player is most known for, their platforms, and a link to their channel</li>
+    </ul>
+    <p>These are in-game usernames, not Discord accounts. The Bot does not link them to anyone's Discord profile. To count records correctly, the Bot combines a few known alternate accounts under one player's main name.</p>
+    <p>When a record changes on the sheet, the Bot posts an announcement in the matching channel of the main HUB server. Announcements show the new and previous holder, score, platform, vehicle and source.</p>
+  </section>
+
+  <section id="use" style="--c:var(--fs)">
+    <h2 class="disp">How information is used</h2>
+    <p>We use the information above only to run the Bot's features:</p>
+    <ul>
+      <li>Answering record lookups, <code>/randomwr</code>, <code>/wrbyholder</code> and <code>/wrleaderboard</code></li>
+      <li>Making sure only the person who searched can use the result buttons</li>
+      <li>Limiting <code>/refreshdata</code> to server managers</li>
+      <li>Posting world record change announcements in the main HUB server</li>
+      <li>Showing the "Verified by" credit outside the main HUB server</li>
+    </ul>
+    <p>We do not sell information, show ads, build profiles of users, or use your messages for any other purpose.</p>
+  </section>
+
+  <section id="stored" style="--c:var(--pr)">
+    <h2 class="disp">What is stored and for how long</h2>
+    <p>The Bot stores no messages, command text, or Discord user information. What it does keep is about records, not users:</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>What</th><th>Where</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td data-l="What">Leaderboard records from the sheets</td><td data-l="Where">Bot's memory</td><td data-l="How long">Replaced on every refresh (about 5 minutes)</td></tr>
+        <tr><td data-l="What">Record snapshot (event, holder username, score, platform, vehicle, Summit, source) used to detect record changes</td><td data-l="Where">A file on the operator's computer</td><td data-l="How long">Overwritten on every refresh; kept while the Bot runs</td></tr>
+        <tr><td data-l="What">Player profiles from the WR Holders sheet</td><td data-l="Where">Bot's memory</td><td data-l="How long">About 10 minutes</td></tr>
+        <tr><td data-l="What">Technical logs (record changes, channel IDs, error messages)</td><td data-l="Where">Operator's computer</td><td data-l="How long">Most are gone when the Bot's window closes; any saved log file stays until the operator deletes it</td></tr>
+        <tr><td data-l="What">Your messages and command text</td><td data-l="Where">Not stored</td><td data-l="How long">Discarded after the reply is sent</td></tr>
+      </tbody>
+    </table></div>
+    <p>The Bot runs on the operator's own computer, not a hosting service. Error logs may sometimes include technical details returned by Discord when a reply fails. They are used only to fix problems with the Bot.</p>
+  </section>
+
+  <section id="sharing" style="--c:var(--lx)">
+    <h2 class="disp">Sharing and third parties</h2>
+    <p>We do not sell, rent or trade any information. The Bot relies on these services:</p>
+    <ul>
+      <li><strong>Discord</strong> runs the platform the Bot works on and handles your messages and commands. Discord's own <a href="https://discord.com/privacy">Privacy Policy</a> applies to your use of Discord.</li>
+      <li><strong>Google Sheets</strong> holds the leaderboard data. The Bot downloads public spreadsheet data from Google; it sends Google nothing about you. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+      <li><strong>No hosting company is involved.</strong> The Bot runs on the operator's own computer, so its snapshot file and logs stay there.</li>
+    </ul>
+    <p>We would only share information beyond this if required by law.</p>
+  </section>
+
+  <section id="choices" style="--c:var(--st)">
+    <h2 class="disp">Your choices</h2>
+    <ul>
+      <li><strong>Stop using the Bot.</strong> Server managers can remove it from their server. If you added it to your account, remove it under User Settings → Authorized Apps in Discord.</li>
+      <li><strong>Delete your data.</strong> The Bot keeps no data about Discord users, so there is nothing to delete. You can still contact us with questions.</li>
+      <li><strong>Players on the leaderboards.</strong> If your username, profile or channel link appears and you want it corrected or removed, contact us. Leaderboard content comes from the HUB spreadsheets, so changes are made there.</li>
+    </ul>
+  </section>
+
+  <section style="--c:var(--or)">
+    <h2 class="disp">Children</h2>
+    <p>The Bot is meant for Discord users, who must meet Discord's minimum age (13 in most countries). We do not knowingly collect information from children.</p>
+  </section>
+
+  <section style="--c:var(--fs)">
+    <h2 class="disp">Changes to this policy</h2>
+    <p>If this policy changes, we will update the date at the top and announce it in the HUB server.</p>
+  </section>
+
+  <section id="contact" style="--c:var(--pr)">
+    <h2 class="disp">Contact</h2>
+    <p>Questions or requests: message us in <a href="https://discord.gg/w6c4wd6Uek">our Discord server</a> (discord.gg/w6c4wd6Uek).</p>
+    <p>You can also find the full leaderboards on <a href="https://thecrew2sonline.wixsite.com/leaderboardhub">The Crew 2's Official Leaderboard HUB website</a>.</p>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap"><a href="https://thecrew2sonline.wixsite.com/leaderboardhub">Leaderboard HUB website</a> · <a href="https://discord.gg/w6c4wd6Uek">Discord server</a> · <a href="https://thecrew2sleaderboardhub.github.io/The-Crew-2-s-Official-Leaderboard-HUB-Bot-s-Terms-of-Service/">Terms of Service</a><br>Leaderboard HUB Bot · Operated by EMCDUD · Effective November 28, 2026 · Fan-made community tool, not affiliated with Ubisoft or Ivory Tower. The Crew 2 key art © Ubisoft.</div></footer>
+<div class="stripe" aria-hidden="true"><i style="background:var(--st)"></i><i style="background:var(--or)"></i><i style="background:var(--fs)"></i><i style="background:var(--pr)"></i></div>
+
+</div>
+
+<script>
+{
+  const svg = document.getElementById("bgl");
+  const COLORS = ["#ffffff", "#ffffff", "#00edff", "#fc1158", "#ff6d01", "#ffdb19"];
+  const draw = () => {
+    const W = window.innerWidth, H = window.innerHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let s = 11;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const count = Math.round((W + H) / 38);
+    let out = "";
+    for (let i = 0; i < count; i++) {
+      // Lines run bottom-left to top-right at 45 degrees, like the HUB site
+      const cx = rnd() * (W + H) - H / 2;
+      const cy = rnd() * H;
+      const len = 120 + rnd() * 420;
+      const d = len / Math.SQRT2;
+      const c = COLORS[Math.floor(rnd() * COLORS.length)];
+      const w = 2 + Math.round(rnd() * 3);
+      out += `<line x1="${(cx - d).toFixed(1)}" y1="${(cy + d).toFixed(1)}" x2="${(cx + d).toFixed(1)}" y2="${(cy - d).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="square"/>`;
+      if (rnd() > 0.6) {
+        // a parallel partner line, offset sideways
+        const off = 14 + rnd() * 16, c2 = COLORS[Math.floor(rnd() * COLORS.length)];
+        const sh = (len * (0.15 + rnd() * 0.3)) / Math.SQRT2;
+        out += `<line x1="${(cx - d + off + sh).toFixed(1)}" y1="${(cy + d + off - sh).toFixed(1)}" x2="${(cx + d + off).toFixed(1)}" y2="${(cy - d + off).toFixed(1)}" stroke="${c2}" stroke-width="${w}" stroke-linecap="square"/>`;
+      }
+    }
+    svg.innerHTML = `<rect width="${W}" height="${H}" fill="#1f2125"/>` + out;
+  };
+  draw();
+  let t;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 150); });
+}
+</script>
+</body>
+</html>

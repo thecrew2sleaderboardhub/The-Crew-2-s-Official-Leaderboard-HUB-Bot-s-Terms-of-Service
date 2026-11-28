@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard HUB Bot Terms</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal policy text inside a night-race motorsport world
+   IDEA an event briefing board at a night street race across the USA
+   PICTURE diagonal speed lines in the discipline colours across a charcoal ground, matching the HUB website
+   COLOUR charcoal #1f2125, white ink; Street yellow, Offroad orange, Freestyle pink, Pro Racing cyan
+   TYPE Saira Condensed 800 italic display + Inter text
+   LAYOUT speed lines fill the page edges; content sits on a solid charcoal column, glance board in four-colour cards, then one reading column */
+:root{color-scheme:dark;--bg:#1f2125;--bg2:#2a2d33;--ink:#f2f3f6;--mute:#b0b3bc;--rule:#3a3e46;--st:#ffdb19;--or:#ff6d01;--fs:#fc1158;--pr:#00edff;--lx:#09c83d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--pr);text-underline-offset:2px}
+a:hover{color:#fff}
+.bgl{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bgl svg{width:100%;height:100%;display:block}
+.page{position:relative;z-index:1}
+.top{background:linear-gradient(180deg,rgba(31,33,37,.15) 0%,rgba(31,33,37,0) 45%,rgba(31,33,37,.85) 88%,#1f2125 100%),linear-gradient(90deg,rgba(31,33,37,.88) 0%,rgba(31,33,37,.55) 55%,rgba(31,33,37,.3) 100%),url(bg.jpg) center 35%/cover no-repeat;padding-bottom:28px}
+.intro{background:var(--bg);border-left:6px solid var(--st);padding:14px 18px;max-width:680px}
+.solid{background:var(--bg);padding:6px clamp(16px,3vw,36px) 26px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.stripe{display:flex;height:6px}
+.stripe i{flex:1}
+.disp{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;text-transform:none}
+header.band{padding-bottom:22px}
+.kicker{text-shadow:0 2px 6px #000;padding:4px 0;display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;font-style:italic;font-size:20px;color:var(--st)}
+.kicker b{display:inline-block;width:34px;height:10px;background:var(--st);transform:skewX(-20deg)}
+h1{flex:1;font-size:clamp(40px,7vw,68px);line-height:1;text-shadow:0 3px 0 #000,0 0 18px #1f2125;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:clamp(14px,2.5vw,24px);margin:0 0 16px}
+.brand img{flex:none;width:clamp(72px,11vw,124px);height:auto;aspect-ratio:1;border:3px solid var(--st);box-shadow:0 6px 18px rgba(0,0,0,.55);transform:skewX(-6deg)}
+.brand h1{margin:0}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:60ch;margin:0 0 10px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px}
+.card{background:var(--bg2);border:1px solid var(--rule);border-top:6px solid var(--c);padding:18px 20px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.card h2{font-size:28px;line-height:1;margin:0 0 4px;color:var(--c)}
+.card p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:7px 0 7px 18px;border-top:1px solid var(--rule);font-size:15px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:6px;background:var(--c);transform:skewX(-20deg)}
+.card.no{background:var(--fs);border-color:var(--fs);color:#fff}
+.card.no h2{color:#fff}
+.card.no p{color:#ffe0ea}
+.card.no li{border-color:rgba(255,255,255,.35)}
+.card.no li::before{background:#fff}
+nav{background:var(--bg);border-block:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1120px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover,nav a:focus-visible{outline:none;box-shadow:inset 0 -3px 0 var(--st);color:#fff}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+main .wrap{max-width:740px}
+section{padding-block:4px 18px}
+section h2{font-size:34px;line-height:1.05;margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";flex:none;width:26px;height:22px;background:var(--c,var(--st));transform:skewX(-20deg)}
+section p,section li{max-width:68ch}
+section ul{padding-left:20px}
+section li{margin-bottom:8px}
+section li::marker{color:var(--c,var(--st))}
+strong{color:#fff}
+code{font-size:.92em;background:var(--bg2);border:1px solid var(--rule);padding:1px 5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0;background:var(--bg2)}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--bg);background:var(--c,var(--st));font-weight:600}
+footer{background:var(--bg);border-top:1px solid var(--rule);color:var(--mute);font-size:14px;margin-top:24px}
+@media(max-width:760px){.glance{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){section h2{font-size:28px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+<div class="bgl" aria-hidden="true"><svg id="bgl"></svg></div>
+<div class="page">
+<div class="stripe" aria-hidden="true"><i style="background:var(--st)"></i><i style="background:var(--or)"></i><i style="background:var(--fs)"></i><i style="background:var(--pr)"></i></div>
+<div class="top">
+<header class="band">
+  <div class="wrap">
+    <p class="kicker"><b></b>The Crew 2's Official Leaderboard HUB Bot</p>
+    <div class="brand"><img src="logo.jpg" alt="Leaderboard HUB logo" width="124" height="124"><h1 class="disp">Leaderboard HUB Bot Terms of Service</h1></div>
+    <div class="intro">
+      <p class="lead">The Leaderboard HUB Bot is a free fan-made tool for looking up The Crew 2 world records. Use it fairly, and treat its data as a helpful guide rather than an official ruling.</p>
+      <p class="meta">Effective November 28, 2026 · Operated by EMCDUD</p>
+    </div>
+  </div>
+</header>
+
+<div style="padding-inline:max(5vw,16px)"><div class="wrap">
+  <div class="glance" aria-label="Terms at a glance">
+    <div class="card" style="--c:var(--pr)">
+      <h2 class="disp">You can</h2>
+      <p>Free to use, in any server or DM</p>
+      <ul><li>Look up records and leaderboards</li><li>Add the Bot to your server or account</li><li>Share its results with others</li></ul>
+    </div>
+    <div class="card" style="--c:var(--st)">
+      <h2 class="disp">Good to know</h2>
+      <p>A fan project, run on one person's PC</p>
+      <ul><li>Data comes from the HUB spreadsheets</li><li>It may be offline or out of date at times</li><li>Not affiliated with Ubisoft</li></ul>
+    </div>
+    <div class="card no" style="--c:var(--fs)">
+      <h2 class="disp">Please don't</h2>
+      <p>Breaking these can get you blocked</p>
+      <ul><li>Spam or overload the Bot</li><li>Use it to harass anyone</li><li>Break Discord's rules with it</li></ul>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#accepting">Accepting</a><a href="#use">Using the Bot</a><a href="#rules">Rules</a><a href="#data">Leaderboard data</a><a href="#availability">Availability</a><a href="#ownership">Ownership</a><a href="#liability">Liability</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main class="band"><div class="wrap solid">
+  <section id="accepting">
+    <h2 class="disp">Accepting these terms</h2>
+    <p>These terms apply to The Crew 2's Official Leaderboard HUB Bot ("the Bot"), operated by EMCDUD ("we", "us"). By adding the Bot to a server or your account, or by using any of its commands, you agree to these terms and to our <a href="https://thecrew2sleaderboardhub.github.io/The-Crew-2-s-Official-Leaderboard-HUB-Bot-s-Privacy-Policy/">Privacy Policy</a>. If you do not agree, please stop using the Bot.</p>
+    <p>You must also follow Discord's <a href="https://discord.com/terms">Terms of Service</a> and <a href="https://discord.com/guidelines">Community Guidelines</a>, which apply wherever the Bot is used. This includes meeting Discord's minimum age.</p>
+  </section>
+
+  <section id="use" style="--c:var(--st)">
+    <h2 class="disp">Using the Bot</h2>
+    <p>The Bot is free. It lets you look up The Crew 2 world records, view player profiles and leaderboards, and browse the Leaderboard HUB spreadsheets. In the main HUB server it also posts announcements when a world record changes.</p>
+    <p>Server managers who add the Bot are responsible for how it is used in their server. Some commands, such as <code>/refreshdata</code>, are limited to people with the Manage Server permission.</p>
+  </section>
+
+  <section id="rules" style="--c:var(--or)">
+    <h2 class="disp">Rules</h2>
+    <p>When using the Bot, you agree not to:</p>
+    <ul>
+      <li>Spam commands or mentions, or try to overload, crash or slow down the Bot</li>
+      <li>Use the Bot, or its results, to harass, threaten or embarrass other people</li>
+      <li>Try to get around its limits, such as using another person's lookup buttons or admin-only commands</li>
+      <li>Present the Bot's results as official Ubisoft or Ivory Tower records</li>
+      <li>Use the Bot in any way that breaks Discord's terms or the law</li>
+    </ul>
+    <p>We may block any user or server from the Bot, at any time, if we believe these rules are being broken.</p>
+  </section>
+
+  <section id="data" style="--c:var(--fs)">
+    <h2 class="disp">Leaderboard data</h2>
+    <p>Records shown by the Bot come from The Crew 2's Official Leaderboard HUB spreadsheets, which are kept by the community. We work to keep them accurate, but records can be out of date, incomplete or wrong, and the Bot only refreshes about every 5 minutes.</p>
+    <p>The Bot does not accept or judge record submissions. To submit a record or report a mistake, use the <a href="https://discord.gg/w6c4wd6Uek">HUB Discord server</a>. Decisions about which records are listed are made by the Leaderboard HUB team.</p>
+  </section>
+
+  <section id="availability" style="--c:var(--pr)">
+    <h2 class="disp">Availability and changes</h2>
+    <p>The Bot runs on the operator's own computer, so it may be offline at times, without notice. We may change, pause or remove any feature, or shut the Bot down entirely, at any time.</p>
+  </section>
+
+  <section id="ownership" style="--c:var(--lx)">
+    <h2 class="disp">Ownership</h2>
+    <p>The Bot, its name, logo and design belong to EMCDUD and The Crew 2's Official Leaderboard HUB. Records and usernames shown by the Bot belong to the players and the community that tracks them.</p>
+    <p>The Crew 2 and its related names and images are trademarks of Ubisoft. The Bot is a fan-made community project and is not affiliated with, endorsed by or sponsored by Ubisoft or Ivory Tower.</p>
+  </section>
+
+  <section id="liability" style="--c:var(--st)">
+    <h2 class="disp">No guarantees and liability</h2>
+    <p>The Bot is provided "as is" and "as available", without guarantees of any kind, including that it will be accurate, available or free of errors.</p>
+    <p>To the fullest extent allowed by law, EMCDUD is not responsible for any loss or harm that comes from using the Bot, being unable to use it, or relying on its data.</p>
+  </section>
+
+  <section style="--c:var(--or)">
+    <h2 class="disp">Changes to these terms</h2>
+    <p>We may update these terms. When we do, we will change the date at the top and announce it in the HUB server. Continuing to use the Bot after a change means you accept the new terms.</p>
+  </section>
+
+  <section id="contact" style="--c:var(--pr)">
+    <h2 class="disp">Contact</h2>
+    <p>Questions about these terms: message us in <a href="https://discord.gg/w6c4wd6Uek">our Discord server</a> (discord.gg/w6c4wd6Uek).</p>
+    <p>You can also find the full leaderboards on <a href="https://thecrew2sonline.wixsite.com/leaderboardhub">The Crew 2's Official Leaderboard HUB website</a>.</p>
+  </section>
+</div></main>
+
+
+<footer class="band"><div class="wrap"><a href="https://thecrew2sonline.wixsite.com/leaderboardhub">Leaderboard HUB website</a> · <a href="https://discord.gg/w6c4wd6Uek">Discord server</a> · <a href="https://thecrew2sleaderboardhub.github.io/The-Crew-2-s-Official-Leaderboard-HUB-Bot-s-Privacy-Policy/">Privacy Policy</a><br>Leaderboard HUB Bot · Operated by EMCDUD · Effective November 28, 2026 · Fan-made community tool, not affiliated with Ubisoft or Ivory Tower. The Crew 2 key art © Ubisoft.</div></footer>
+<div class="stripe" aria-hidden="true"><i style="background:var(--st)"></i><i style="background:var(--or)"></i><i style="background:var(--fs)"></i><i style="background:var(--pr)"></i></div>
+
+</div>
+
+<script>
+{
+  const svg = document.getElementById("bgl");
+  const COLORS = ["#ffffff", "#ffffff", "#00edff", "#fc1158", "#ff6d01", "#ffdb19"];
+  const draw = () => {
+    const W = window.innerWidth, H = window.innerHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let s = 11;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const count = Math.round((W + H) / 38);
+    let out = "";
+    for (let i = 0; i < count; i++) {
+      // Lines run bottom-left to top-right at 45 degrees, like the HUB site
+      const cx = rnd() * (W + H) - H / 2;
+      const cy = rnd() * H;
+      const len = 120 + rnd() * 420;
+      const d = len / Math.SQRT2;
+      const c = COLORS[Math.floor(rnd() * COLORS.length)];
+      const w = 2 + Math.round(rnd() * 3);
+      out += `<line x1="${(cx - d).toFixed(1)}" y1="${(cy + d).toFixed(1)}" x2="${(cx + d).toFixed(1)}" y2="${(cy - d).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="square"/>`;
+      if (rnd() > 0.6) {
+        // a parallel partner line, offset sideways
+        const off = 14 + rnd() * 16, c2 = COLORS[Math.floor(rnd() * COLORS.length)];
+        const sh = (len * (0.15 + rnd() * 0.3)) / Math.SQRT2;
+        out += `<line x1="${(cx - d + off + sh).toFixed(1)}" y1="${(cy + d + off - sh).toFixed(1)}" x2="${(cx + d + off).toFixed(1)}" y2="${(cy - d + off).toFixed(1)}" stroke="${c2}" stroke-width="${w}" stroke-linecap="square"/>`;
+      }
+    }
+    svg.innerHTML = `<rect width="${W}" height="${H}" fill="#1f2125"/>` + out;
+  };
+  draw();
+  let t;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 150); });
+}
+</script>
+</body>
+</html>
